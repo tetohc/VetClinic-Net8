@@ -8,5 +8,4 @@ $(function () {
         ]
     });
     document.querySelector('#subheader-container').appendChild(subheader);
-    loadPets();
 });

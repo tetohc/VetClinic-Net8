@@ -43,31 +43,43 @@
                             </tr>
                         </thead>
                         <tbody class="text-center">
-                            @foreach (var report in reports)
+                            @if (reports.Any())
+                            {
+                                @foreach (var report in reports)
+                                {
+                                    <tr>
+                                        <td>@report.Customer.Name</td>
+                                        <td>@EnumHelper.GetDisplayName((ContactPreference)report.Customer.ContactPreference)</td>
+                                        <td>@report.Pet.Name</td>
+                                        <td>@EnumHelper.GetDisplayName((PetSpecies)report.Pet.PetSpecies)</td>
+                                        <td>@report.Pet.LastVisitDate.ToShortDateString()</td>
+                                        <td class="text-center">
+                                            <div class="dropdown">
+                                                <button class="btn btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Opciones">
+                                                    <img src="/icons/three-dots-vertical.svg" alt="Opciones" width="16" height="16">
+                                                </button>
+                                                <ul class="dropdown-menu dropdown-menu-custom">
+                                                    <li>
+                                                        <a class="dropdown-item" href="@Url.Action("Detail", "Customers", new { id = report.Customer.Id, origin = (int)ViewOrigin.Report })">
+                                                            <img src="/icons/see-detail.svg" alt="Detalle" width="16" height="16"> Ver Detalle
+                                                        </a>
+
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
                             {
                                 <tr>
-                                    <td>@report.Customer.Name</td>
-                                    <td>@EnumHelper.GetDisplayName((ContactPreference)report.Customer.ContactPreference)</td>
-                                    <td>@report.Pet.Name</td>
-                                    <td>@EnumHelper.GetDisplayName((PetSpecies)report.Pet.PetSpecies)</td>
-                                    <td>@report.Pet.LastVisitDate.ToShortDateString()</td>
-                                    <td class="text-center">
-                                        <div class="dropdown">
-                                            <button class="btn btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Opciones">
-                                                <img src="/icons/three-dots-vertical.svg" alt="Opciones" width="16" height="16">
-                                            </button>
-                                            <ul class="dropdown-menu dropdown-menu-custom">
-                                                <li>
-                                                    <a class="dropdown-item" href="@Url.Action("Detail", "Customers", new { id = report.Customer.Id, origin = (int)ViewOrigin.Report })">
-                                                        <img src="/icons/see-detail.svg" alt="Detalle" width="16" height="16"> Ver Detalle
-                                                    </a>
-
-                                                </li>
-                                            </ul>
-                                        </div>
+                                    <td colspan="6" class="text-center text-muted">
+                                        No hay reportes de proyección disponibles.
                                     </td>
                                 </tr>
                             }
+                            
                         </tbody>
                     </table>
                 </div>
