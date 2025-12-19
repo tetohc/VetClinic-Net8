@@ -1,6 +1,7 @@
 # 🧩 Proyecto Académico – Arquitectura MVC Extendida
 
-Este repositorio contiene el desarrollo de una aplicación web académica construida con .NET 8 y C# 12, siguiendo el patrón MVC extendido. El proyecto implementa una arquitectura modular, segura y escalable, respetando las restricciones impuestas en la Fase 1 del curso *Fundamentos de Programación Web*.
+Este repositorio contiene el desarrollo de una aplicación web académica construida con **.NET 8 y C# 12**, siguiendo el patrón **MVC**.  
+El proyecto implementa una arquitectura modular, segura y escalable, evolucionando desde una simulación interna de datos (**Fase 1**) hasta el consumo de un **API RESTful independiente** (**Fase 2**).
 
 ---
 
@@ -9,10 +10,11 @@ Este repositorio contiene el desarrollo de una aplicación web académica constr
 La aplicación está basada en el patrón MVC, extendido con capas adicionales para mejorar la claridad, seguridad y mantenibilidad:
 
 - **ViewModels**: usados exclusivamente en la vista y el controlador para validar y presentar datos.
-- **Entities (Modelo del dominio)**: encapsulados dentro de los Managers, representan la lógica del sistema y simulan la base de datos.
-- **Managers**: manejan la lógica de negocio y el acceso a datos simulados (listas internas).
+- **Entities (Modelo del dominio)**: encapsulados dentro de los Managers, representan la lógica del sistema.
+- **Managers**: manejan la lógica de negocio y el acceso a datos (simulados en Fase 1, consumidos vía API en Fase 2).
 - **Helpers**: encapsulan lógica transversal como navegación, carga de ubicaciones y acciones CRUD genéricas.
 - **Mapper**: transforma datos entre ViewModels y Entities, filtrando propiedades sensibles y adaptando estructuras.
+- **Controllers**: en Fase 2, delegan las operaciones CRUD al **API RESTful** mediante llamadas HTTP.
 
 ---
 
@@ -21,21 +23,63 @@ La aplicación está basada en el patrón MVC, extendido con capas adicionales p
 - Aplicar principios de **SOLID** y **Arquitectura Limpia**.
 - Separar responsabilidades para facilitar la escalabilidad.
 - Evitar exposición directa de entidades en la vista.
-- Simular una base de datos mediante listas internas encapsuladas.
+- Evolucionar de un sistema con persistencia simulada hacia un sistema conectado a servicios RESTful.
 - Implementar una interfaz accesible, responsiva y dinámica usando Razor, Bootstrap 5.1, CSS3, JS (AJAX) y jQuery.
 
 ---
 
-## 🚫 Limitaciones impuestas en la Fase 1
+## 📌 Fases del proyecto
 
-Este proyecto respeta las restricciones definidas por el curso en su primera fase:
+### 🔹 Fase 1 – Simulación con listas internas
+Veterinaria **“Te chineo tu lomito”**.  
+Se implementaron CRUDs completos para:
 
-- ❌ **No se permite el uso de bases de datos reales**: toda la persistencia se simula mediante listas internas.
-- ❌ **No se permite el uso de librerías externas o plugins**: toda la lógica JS es escrita manualmente, sin frameworks ni dependencias.
-- ❌ **No se permite el uso de componentes de terceros**: todos los íconos, estilos y scripts son internos y personalizados.
-- ❌ **No se permite el uso de APIs externas**: toda la lógica de negocio y datos está contenida dentro del proyecto.
-- ❌ **No se permite el uso de Entity Framework ni LINQ avanzado**: el acceso a datos es directo y controlado por los Managers.
-- ✅ **Bootstrap es una excepción permitida**: se utiliza la versión 5.1 incluida por defecto en el entorno Razor Pages.
+- Empleados  
+- Mascotas (sin relación con clientes en esta fase)  
+- Clientes  
+- Procedimientos  
+
+Restricciones:
+- ❌ Sin bases de datos reales (persistencia simulada con listas internas).  
+- ❌ Sin librerías externas ni plugins JS.  
+- ❌ Sin APIs externas.  
+- ❌ Sin Entity Framework ni LINQ avanzado.  
+- ✅ Bootstrap 5.1 permitido.  
+
+---
+
+### 🔹 Fase 2 – Consumo de API RESTful
+Se migró la lógica de persistencia hacia un **backend independiente** que expone servicios RESTful.  
+El frontend MVC consume estos servicios mediante llamadas HTTP.
+
+Servicios disponibles en el API:
+- **Empleados** → CRUD completo.  
+- **Mascotas** → CRUD completo, ahora asociadas a clientes.  
+- **Clientes** → CRUD completo, con relación N:M con mascotas.  
+- **Procedimientos_Mascotas** → CRUD completo, relacionados con cliente y mascota.  
+- **Reportes** → Generación de reportes dinámicos (ej. clientes que requieren vacunación anual).  
+
+👉 Backend API: [Repositorio/API Backend](https://github.com/tetohc/VetClinic.API.DotNet8.git)
+
+---
+
+### 🔹 Fase 3 – Persistencia en base de datos
+El backend evoluciona para almacenar la información en una base de datos normalizada (mínimo hasta 2FN).  
+El frontend no requiere cambios en esta fase, ya que sigue consumiendo los mismos servicios RESTful.
+
+---
+
+## 🚀 Tecnologías utilizadas
+
+| 🛠️ Categoría        | ⚡ Tecnologías |
+|----------------------|----------------|
+| **Lenguaje**         | C# 12 |
+| **Framework**        | .NET 8 |
+| **Arquitectura**     | MVC extendido con ViewModels, Managers, Helpers y Mappers |
+| **Frontend**         | Razor Pages, Bootstrap 5.1 |
+| **Estilos**          | CSS3, Bootstrap Utilities |
+| **Interactividad**   | JavaScript (AJAX), jQuery |
+| **UI/UX**            | Diseño responsivo, navegación dinámica |
 
 ---
 
